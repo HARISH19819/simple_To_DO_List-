@@ -1,0 +1,108 @@
+:root {
+    --bg: #f4f4f4;
+    --card: #ffffff;
+    --text: #222;
+    --accent: #4CAF50;
+}
+
+/* ✅ Dark theme variables */
+html.dark body {
+    --bg: #121212;
+    --card: #1e1e1e;
+    --text: #f4f4f4;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 500px;
+    margin: 40px auto;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#themeToggle {
+    cursor: pointer;
+    font-size: 18px;
+    background: none;
+    border: none;
+}
+
+.add-form {
+    display: flex;
+    margin: 20px 0;
+}
+
+.add-form input {
+    flex: 1;
+    padding: 10px;
+}
+
+.add-form button {
+    padding: 10px;
+    background: var(--accent);
+    color: white;
+    border: none;
+}
+
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    animation: fadeIn 0.4s ease;
+}
+
+.task.done span {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--accent);
+    margin-right: 10px;
+    border-radius: 50%;
+    transition: transform 0.3s, background 0.3s;
+}
+
+.task.done .checkbox {
+    background: var(--accent);
+    transform: scale(1.2);
+}
+
+.edit-form {
+    margin-left: auto;
+}
+
+.edit-form input {
+    width: 120px;
+}
+
+.delete {
+    margin-left: 10px;
+    text-decoration: none;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
